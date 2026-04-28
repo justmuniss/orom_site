@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    /* Sarlavha */
+    .students-header { text-align: center; margin-bottom: 20px; }
+    .rainbow-underline { display: block; width: 100px; height: 4px; background: linear-gradient(90deg,#ff4757,#ff9f43,#ffd32a,#2ed573,#1e90ff,#a55eea,#fd79a8); border-radius: 2px; margin: 8px auto 12px; }
+    .section-title { text-align: center; font-size: 26px; font-weight: 800; color: #0d1b3e; text-transform: uppercase; margin: 20px 0 30px; }
+
+    /* Grid */
+    .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 10px; }
+
+    .student-card {
+        background: #fff;
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        transition: 0.3s ease;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        border-top: 6px solid transparent;
+    }
+
+    .student-card:hover { transform: translateY(-7px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+    /* Ranglar */
+    .student-card:nth-child(6n+1) { border-top-color: #ff4757; }
+    .student-card:nth-child(6n+2) { border-top-color: #ff9f43; }
+    .student-card:nth-child(6n+3) { border-top-color: #fbc531; }
+    .student-card:nth-child(6n+4) { border-top-color: #2ed573; }
+    .student-card:nth-child(6n+5) { border-top-color: #1e90ff; }
+    .student-card:nth-child(6n+6) { border-top-color: #a55eea; }
+
+    /* RASMLAR — KVADRAT QILINDI */
+    .card-photo { padding: 25px 20px 10px; display: flex; justify-content: center; }
+
+    .card-photo img {
+        width: 115px;
+        height: 115px;
+        border-radius: 0; /* ✅ KVADRAT */
+        object-fit: cover;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Body */
+    .card-body { padding: 15px 20px 25px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .card-body h3 { font-size: 19px; font-weight: 800; color: #1a1a1a; margin: 0; }
+
+    .grade-text { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 5px; }
+
+    /* Badges */
+    .badge-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 5px; }
+
+    .badge {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .badge-excellent { background: rgba(251,197,49,0.12); color: #d4a017; border: 1px solid rgba(251,197,49,0.2); }
+    .badge-cert { background: rgba(30,144,255,0.12); color: #1e90ff; border: 1px solid rgba(30,144,255,0.2); }
+</style>
+
+<div class="students-header">
+    <span class="rainbow-underline"></span>
+    <p style="color:#64748b;font-weight:500;">Maktabimiz faxrlari</p>
+</div>
+
+<h2 class="section-title">O‘quvchilarimiz</h2>
+
+<div class="student-grid">
+    {% for s in students %}
+    <div class="student-card">
+        <div class="card-photo">
+            {% if s.image %}
+                <img src="{{ s.image.url }}" alt="{{ s.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/115" alt="no image">
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <h3>{{ s.name }}</h3>
+
+            {% if s.grade %}
+                <p class="grade-text">{{ s.grade }}-sinf o'quvchisi</p>
+            {% endif %}
+
+            <div class="badge-container">
+                {% if s.is_excellent %}
+                    <span class="badge badge-excellent">⭐ A'lochi</span>
+                {% endif %}
+
+                {% if s.has_certificate %}
+                    <span class="badge badge-cert">📜 Sertifikat</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,373 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OROM maktab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --red:     #ff4757;
+            --orange:  #ff9f43;
+            --yellow:  #ffd32a;
+            --green:   #2ed573;
+            --blue:    #1e90ff;
+            --purple:  #a55eea;
+            --pink:    #fd79a8;
+            --navy:    #0d1b3e;
+            --navy-mid:#162554;
+            --white:   #ffffff;
+            --text:    #1a1a2e;
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.13);
+            --shadow-sm: 0 4px 16px rgba(0,0,0,0.07);
+            --radius-lg: 24px;
+            --rainbow: linear-gradient(90deg, #ff4757, #ff9f43, #ffd32a, #2ed573, #1e90ff, #a55eea, #fd79a8);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff9f0 0%, #f0f8ff 50%, #f5f0ff 100%);
+            min-height: 100vh;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rainbow-bar {
+            height: 5px;
+            background: var(--rainbow);
+            width: 100%;
+        }
+
+        .header {
+            position: relative;
+            background: linear-gradient(120deg, #ff4757 0%, #ff9f43 20%, #ffd32a 38%, #2ed573 55%, #1e90ff 72%, #a55eea 88%, #fd79a8 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px 85px;
+            overflow: hidden;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.10) 1px, transparent 1px);
+            background-size: 28px 28px;
+            pointer-events: none;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.18) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header-inner {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 128px; height: 128px;
+            background: white;
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.6), 0 0 0 8px rgba(255,255,255,0.25), 0 8px 32px rgba(0,0,0,0.30);
+            position: relative;
+        }
+
+        .logo-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--rainbow);
+            background-size: 200% 200%;
+            animation: rainbow-spin 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rainbow-spin {
+            0%   { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .logo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; display: block; }
+
+        .header h1 {
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 0 40px rgba(255,255,255,0.20);
+        }
+
+        .header-divider { width: 80px; height: 4px; background: rgba(255,255,255,0.85); border-radius: 2px; }
+
+        .subtitle {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.92);
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+        }
+
+        .wave-divider { display: block; width: 100%; margin-bottom: -2px; line-height: 0; }
+
+        .nav-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-wrapper::after {
+            content: '';
+            display: block;
+            height: 3px;
+            background: var(--rainbow);
+            opacity: 0.7;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 12px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 9px 22px;
+            border-radius: 50px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            letter-spacing: 0.3px;
+            border: 2px solid transparent;
+        }
+
+        .nav a:nth-child(1) { color: var(--red);    border-color: rgba(255,71,87,0.25);   background: rgba(255,71,87,0.07); }
+        .nav a:nth-child(2) { color: var(--orange);  border-color: rgba(255,159,67,0.25);  background: rgba(255,159,67,0.07); }
+        .nav a:nth-child(3) { color: #16a34a;        border-color: rgba(46,213,115,0.30);  background: rgba(46,213,115,0.08); }
+        .nav a:nth-child(4) { color: var(--blue);    border-color: rgba(30,144,255,0.25);  background: rgba(30,144,255,0.07); }
+        .nav a:nth-child(5) { color: var(--purple);  border-color: rgba(165,94,234,0.25);  background: rgba(165,94,234,0.07); }
+
+        .nav a:nth-child(1):hover, .nav a:nth-child(1).active { background: var(--red);    color: white; box-shadow: 0 6px 20px rgba(255,71,87,0.40);   border-color: var(--red); }
+        .nav a:nth-child(2):hover, .nav a:nth-child(2).active { background: var(--orange); color: white; box-shadow: 0 6px 20px rgba(255,159,67,0.40);  border-color: var(--orange); }
+        .nav a:nth-child(3):hover, .nav a:nth-child(3).active { background: #16a34a;       color: white; box-shadow: 0 6px 20px rgba(46,213,115,0.40);  border-color: #16a34a; }
+        .nav a:nth-child(4):hover, .nav a:nth-child(4).active { background: var(--blue);   color: white; box-shadow: 0 6px 20px rgba(30,144,255,0.40);  border-color: var(--blue); }
+        .nav a:nth-child(5):hover, .nav a:nth-child(5).active { background: var(--purple); color: white; box-shadow: 0 6px 20px rgba(165,94,234,0.40); border-color: var(--purple); }
+
+        .nav a:hover { transform: translateY(-3px); }
+
+        main { flex: 1; padding: 30px 16px 60px; }
+
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 36px 40px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.95);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--rainbow);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            opacity: 0.7;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            color: rgba(255,255,255,0.85);
+            padding: 0;
+        }
+
+        .footer-wave { display: block; width: 100%; line-height: 0; }
+
+        .footer-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 24px 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .footer-brand h2 { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: var(--white); margin-bottom: 10px; }
+        .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+        .footer-rainbow-bar { width: 80px; height: 4px; background: var(--rainbow); border-radius: 2px; margin: 12px 0; }
+
+        .footer-section h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--green); margin-bottom: 18px; }
+
+        .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+
+        .footer-location h3 {
+            font-size: 28px; font-weight: 800;
+            background: var(--rainbow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .footer-location p { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; line-height: 1.6; }
+
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 24px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.38); }
+
+        @media (max-width: 768px) {
+            .header { padding: 50px 20px 72px; }
+            .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px 24px; }
+            .content { padding: 24px 20px; }
+            .nav a { font-size: 13px; padding: 8px 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .nav { gap: 5px; }
+            .nav a { padding: 7px 12px; font-size: 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="rainbow-bar"></div>
+
+<div class="header">
+    <div class="header-inner">
+        <div class="logo-wrapper">
+            <img src="{% static 'img/logo.jpg' %}" class="logo" alt="OROM maktab logo">
+        </div>
+        <h1>OROM MAKTABI</h1>
+        <div class="header-divider"></div>
+        <div class="subtitle">
+            O'zbekiston Respublikasi Xalq Ta'limi Vazirligi<br>
+            Uchtepa tumani
+        </div>
+    </div>
+</div>
+
+<svg class="wave-divider" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#ff4757"/>
+            <stop offset="17%"  stop-color="#ff9f43"/>
+            <stop offset="34%"  stop-color="#ffd32a"/>
+            <stop offset="51%"  stop-color="#2ed573"/>
+            <stop offset="68%"  stop-color="#1e90ff"/>
+            <stop offset="85%"  stop-color="#a55eea"/>
+            <stop offset="100%" stop-color="#fd79a8"/>
+        </linearGradient>
+    </defs>
+    <rect width="1440" height="60" fill="#fff9f0"/>
+    <path d="M0,60 L0,30 Q180,5 360,28 Q540,52 720,22 Q900,-8 1080,26 Q1260,58 1440,28 L1440,60 Z" fill="url(#waveGrad)" opacity="0.85"/>
+    <path d="M0,60 L0,42 Q180,18 360,38 Q540,58 720,36 Q900,12 1080,38 Q1260,62 1440,40 L1440,60 Z" fill="url(#waveGrad)" opacity="0.45"/>
+</svg>
+
+<div class="nav-wrapper">
+    <nav class="nav">
+        <a href="/">Bosh sahifa</a>
+        <a href="/history/">Kelajak uchun xorijiy til</a>
+        <a href="/teachers/">O'qituvchilar</a>
+        <a href="/students/">O'quvchilar</a>
+        <a href="/events/">Tadbirlar</a>
+    </nav>
+</div>
+
+<main>
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+</main>
+
+<footer>
+    <svg class="footer-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="footerWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#fd79a8"/>
+                <stop offset="20%"  stop-color="#a55eea"/>
+                <stop offset="40%"  stop-color="#1e90ff"/>
+                <stop offset="60%"  stop-color="#2ed573"/>
+                <stop offset="80%"  stop-color="#ffd32a"/>
+                <stop offset="100%" stop-color="#ff4757"/>
+            </linearGradient>
+        </defs>
+        <rect width="1440" height="56" fill="#f5f0ff"/>
+        <path d="M0,0 Q360,56 720,28 Q1080,0 1440,42 L1440,56 L0,56 Z" fill="url(#footerWaveGrad)" opacity="0.6"/>
+        <path d="M0,0 Q360,56 720,28 Q1080,0 1440,42 L1440,56 L0,56 Z" fill="#0d1b3e"/>
+    </svg>
+
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h2>OROM</h2>
+            <div class="footer-rainbow-bar"></div>
+            <p>O'zbekiston Respublikasi Xalq Ta'limi Vazirligi tizimidagi ta'lim muassasasi.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Bog'lanish</h4>
+            <div class="footer-contact-item"><span>📍</span><span>Toshkent shahri, Uchtepa tumani,Hondamir 12</span></div>
+            <div class="footer-contact-item"><span>📧</span><span>38orom@umail.uz</span></div>
+            <div class="footer-contact-item"><span>📞</span><span>+998 97 722 21 61</span></div>
+        </div>
+        <div class="footer-location">
+            <h3>38 Orom</h3>
+            <p>Uchtepa tumani,<br>Toshkent shahri</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 OROM maktab &nbsp;·&nbsp; Barcha huquqlar himoyalangan
+    </div>
+</footer>
+
+<script>
+    (function() {
+        var path = window.location.pathname;
+        var links = document.querySelectorAll('.nav a');
+        links.forEach(function(link) {
+            var href = link.getAttribute('href');
+            if (href === '/' ? path === '/' : path.startsWith(href)) {
+                link.classList.add('active');
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>

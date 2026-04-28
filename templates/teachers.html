@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    /* 1. UMUMIY SARLAVHALAR */
+    .teachers-header { text-align: center; margin-bottom: 20px; }
+    .rainbow-underline { display: block; width: 100px; height: 4px; background: linear-gradient(90deg, #ff4757, #ff9f43, #ffd32a, #2ed573, #1e90ff, #a55eea, #fd79a8); border-radius: 2px; margin: 8px auto 12px; }
+    .section-title { text-align: center; font-size: 26px; font-weight: 800; color: #0d1b3e; text-transform: uppercase; margin: 20px 0 15px; }
+    .rainbow-divider { height: 4px; background: linear-gradient(90deg, #ff4757, #ff9f43, #ffd32a, #2ed573, #1e90ff, #a55eea, #fd79a8); border: none; border-radius: 2px; margin: 30px 0; opacity: 0.6; }
+
+    /* 2. GRID VA KARTALAR */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; padding: 10px; }
+    .card {
+        background: #fff; border-radius: 25px; overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.06); transition: 0.3s ease;
+        text-align: center; display: flex; flex-direction: column;
+        border-top: 6px solid transparent;
+    }
+    .card:hover { transform: translateY(-7px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+
+    /* 3. RANGLAR (nth-child) */
+    .card:nth-child(6n+1) { border-top-color: #ff4757; }
+    .card:nth-child(6n+1) .subject-badge { color: #ff4757; background: rgba(255, 71, 87, 0.1); }
+    .card:nth-child(6n+2) { border-top-color: #ff9f43; }
+    .card:nth-child(6n+2) .subject-badge { color: #ff9f43; background: rgba(255, 159, 67, 0.1); }
+    .card:nth-child(6n+3) { border-top-color: #fbc531; }
+    .card:nth-child(6n+3) .subject-badge { color: #fbc531; background: rgba(251, 197, 49, 0.1); }
+    .card:nth-child(6n+4) { border-top-color: #2ed573; }
+    .card:nth-child(6n+4) .subject-badge { color: #2ed573; background: rgba(46, 213, 115, 0.1); }
+    .card:nth-child(6n+5) { border-top-color: #1e90ff; }
+    .card:nth-child(6n+5) .subject-badge { color: #1e90ff; background: rgba(30, 144, 255, 0.1); }
+    .card:nth-child(6n+6) { border-top-color: #a55eea; }
+    .card:nth-child(6n+6) .subject-badge { color: #a55eea; background: rgba(165, 94, 234, 0.1); }
+
+    /* 4. ICHKI ELEMENTLAR */
+    .card-photo { padding: 25px 20px 10px; }
+    .card-photo img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #f8fafc; }
+    .card-body { padding: 15px 20px 25px; gap: 8px; display: flex; flex-direction: column; align-items: center; flex-grow: 1; }
+    .card-body h3 { font-size: 18px; font-weight: 800; color: #1a1a1a !important; margin: 0; line-height: 1.3; }
+    .subject-badge { font-size: 12px; font-weight: 700; padding: 6px 16px; border-radius: 50px; display: inline-block; }
+    .experience { font-size: 13px; font-weight: 600; color: #333; margin-top: auto; }
+
+    /* 5. MODALNI TO'G'IRLASH (KOMPYUTER UCHUN) */
+    .modal {
+        display: none; position: fixed; z-index: 10000; inset: 0;
+        background: rgba(13,27,62,0.8); backdrop-filter: blur(8px);
+        align-items: flex-start; /* Tepadan boshlanadi */
+        justify-content: center;
+        padding-top: 50px; /* Ekranning eng tepasiga yopishib qolmasligi uchun */
+    }
+    .modal.open { display: flex !important; }
+    .modal-content {
+        background: #fff; border-radius: 30px; width: 95%; max-width: 500px;
+        position: relative; animation: zoomIn 0.3s ease;
+        max-height: 85vh; /* Ekran balandligining 85% dan oshmaydi */
+        overflow-y: auto; /* Ichidagi matn sig'masa skroll bo'ladi */
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-body { padding: 40px 30px; text-align: center; }
+    .modal-close {
+        position: sticky; top: 15px; float: right; margin-right: 20px;
+        font-size: 32px; cursor: pointer; color: #94a3b8; border: none; background: none; z-index: 10;
+    }
+    .modal-close:hover { color: #ff4757; }
+</style>
+
+<div class="teachers-header">
+    <span class="rainbow-underline"></span>
+    <p style="color: #64748b; font-weight: 500;">Maktabimiz jamoasi</p>
+</div>
+
+{% for t in teachers %}
+{% if t.is_director %}
+<p class="section-title">Direktor</p>
+<div style="display: flex; justify-content: center; margin-bottom: 20px;">
+    <div class="card" style="width: 350px; cursor: pointer; border-top-color: #1e90ff;" onclick="openModal()">
+        <div class="card-photo">
+            {% if t.image %}<img src="{{ t.image.url }}" alt="{{ t.name }}">{% endif %}
+        </div>
+        <div class="card-body">
+            <h3>{{ t.name }}</h3>
+            <span class="subject-badge" style="background: rgba(30,144,255,0.1); color: #1e90ff;">{{ t.subject }}</span>
+            <p style="font-size: 12px; color: #94a3b8; margin-top: 5px;">🎓 Batafsil ma'lumot</p>
+        </div>
+    </div>
+</div>
+
+<div id="directorModal" class="modal" onclick="if(event.target==this) closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-body">
+            {% if t.image %}<img src="{{ t.image.url }}" style="width:150px; height:150px; border-radius:50%; margin-bottom:20px; border:5px solid #f1f5f9; object-fit: cover;">{% endif %}
+            <h2 style="color:#1a1a1a; font-weight:900; margin-bottom:5px;">{{ t.name }}</h2>
+            <p style="color:#1e90ff; font-weight:700; font-size: 18px;">{{ t.subject }}</p>
+
+            <div style="background:#f8fafc; padding:25px; border-radius:20px; text-align:left; font-size:15px; color:#333; margin-top:20px; line-height: 1.7; border: 1px solid #e2e8f0;">
+                <div style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px;">🎓</span>
+                    <strong>Ish tajribasi:</strong> {{ t.experience_years }} yil
+                </div>
+                <hr style="opacity: 0.1; margin-bottom: 15px;">
+                {{ t.info|linebreaks }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+
+<hr class="rainbow-divider">
+
+<p class="section-title">Administratsiya</p>
+<div class="cards">
+{% for t in teachers %}
+    {% if t.is_admin and not t.is_director %}
+    <div class="card">
+        <div class="card-photo">
+            {% if t.image %}<img src="{{ t.image.url }}" alt="{{ t.name }}">{% endif %}
+        </div>
+        <div class="card-body">
+            <h3>{{ t.name }}</h3>
+            <span class="subject-badge">{{ t.subject }}</span>
+            <div class="experience">🎓 {{ t.experience_years }} yil tajriba</div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+</div>
+
+<hr class="rainbow-divider">
+
+<p class="section-title">O‘qituvchilar</p>
+<div class="cards">
+{% for t in teachers %}
+    {% if t.is_teacher and not t.is_director and not t.is_admin %}
+    <div class="card">
+        <div class="card-photo">
+            {% if t.image %}<img src="{{ t.image.url }}" alt="{{ t.name }}">{% endif %}
+        </div>
+        <div class="card-body">
+            <h3>{{ t.name }}</h3>
+            <span class="subject-badge">{{ t.subject }}</span>
+            <div class="experience">🎓 {{ t.experience_years }} yil tajriba</div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+</div>
+
+<script>
+    function openModal() {
+        document.getElementById('directorModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        document.getElementById('directorModal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    // "Esc" tugmasini bossa yopiladi
+    window.onkeydown = function(event) {
+        if (event.keyCode == 27) closeModal();
+    };
+</script>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    /* Sahifani silliq aylantirish (Smooth Scroll) */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Umumiy uslublar */
+    .hero-section { text-align: center; padding: 60px 20px; background: #fff; border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 40px; }
+    .hero-section h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; color: #0d1b3e; margin-bottom: 20px; }
+
+    /* Statistika bloki */
+    .stats-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 50px; }
+
+    /* Kartochkalar uchun umumiy stil */
+    .stat-card {
+        background: #fff; padding: 30px; border-radius: 25px; text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05); transition: 0.3s; border-bottom: 5px solid #eee;
+        height: 100%;
+    }
+    .stat-card:hover { transform: translateY(-10px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+
+    /* Rangli chegaralar */
+    .stat-card.blue { border-color: #1e90ff; }
+    .stat-card.green { border-color: #2ed573; }
+    .stat-card.purple { border-color: #a55eea; }
+    .stat-card.orange { border-color: #ff9f43; }
+
+    .stat-icon { font-size: 40px; margin-bottom: 10px; display: block; }
+    .stat-number { font-size: 32px; font-weight: 800; color: #0d1b3e; display: block; }
+    .stat-label { color: #6b7280; font-weight: 500; }
+
+    /* Havola (Link) stili */
+    .stat-link { text-decoration: none; color: inherit; display: block; }
+
+    /* Anchor (langar) uchun masofa */
+    #tadbirlar-section { scroll-margin-top: 100px; }
+
+    /* Yangiliklar/Tadbirlar kartochkalari */
+    .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 40px;}
+    .news-card { background: #fff; border-radius: 25px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: 0.3s; height: 100%; }
+    .news-card:hover { transform: scale(1.02); }
+    .news-img { width: 100%; height: 200px; object-fit: cover; }
+    .news-content { padding: 20px; }
+    .news-date { font-size: 12px; color: #1e90ff; font-weight: 700; text-transform: uppercase; }
+    .news-title { font-size: 20px; font-weight: 800; color: #0d1b3e; margin: 10px 0; }
+
+    .rainbow-btn {
+        display: inline-block; padding: 12px 30px; border-radius: 50px; background: linear-gradient(90deg, #ff4757, #ff9f43, #ffd32a, #2ed573, #1e90ff);
+        color: #fff !important; text-decoration: none; font-weight: 700; margin-top: 20px; transition: opacity 0.3s;
+    }
+    .rainbow-btn:hover { opacity: 0.9; }
+</style>
+
+<section class="hero-section">
+    <h1>OROM Maktabi Dunyosiga Xush Kelibsiz!</h1>
+    <p style="color: #6b7280; max-width: 700px; margin: 0 auto;">Bizning maktab nafaqat bilim beradi, balki har bir bolaning iqtidorini kashf etadi. Kelajakni biz bilan quring.</p>
+    <a href="#tadbirlar-section" class="rainbow-btn">Batafsil ma'lumot</a>
+</section>
+
+<div class="stats-container">
+    <a href="{% url 'teachers' %}" class="stat-link">
+        <div class="stat-card blue">
+            <span class="stat-icon">🎓</span>
+            <span class="stat-number">130+</span>
+            <span class="stat-label">Malakali ustozlar</span>
+        </div>
+    </a>
+
+    <div class="stat-card green">
+        <span class="stat-icon">🏫</span>
+        <span class="stat-number">2300+</span>
+        <span class="stat-label">O'quvchilarimiz</span>
+    </div>
+
+    <a href="{% url 'students' %}" class="stat-link">
+        <div class="stat-card purple">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-number">85+</span>
+            <span class="stat-label">Yutuqlarimiz</span>
+        </div>
+    </a>
+
+    <a href="{% url 'events' %}" class="stat-link">
+        <div class="stat-card orange">
+            <span class="stat-icon">🏀</span>
+            <span class="stat-number">15+</span>
+            <span class="stat-label">To'garaklar</span>
+        </div>
+    </a>
+</div>
+
+<div id="tadbirlar-section" class="teachers-header">
+    <span class="rainbow-underline"></span>
+    <p class="section-title">So'nggi tadbirlar va yangiliklar</p>
+</div>
+
+<div class="news-grid">
+    {% for event in events %}
+    <div class="news-card">
+        {% if event.image %}
+            <img src="{{ event.image.url }}" class="news-img" alt="{{ event.title }}">
+        {% else %}
+            <img src="https://via.placeholder.com/400x200" class="news-img">
+        {% endif %}
+        <div class="news-content">
+            <span class="news-date">{{ event.date|date:"d-M, Y" }}</span>
+            <h3 class="news-title">{{ event.title }}</h3>
+            <p style="color: #6b7280; font-size: 14px;">{{ event.description|truncatewords:15 }}</p>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center; grid-column: 1/-1;">Hozircha yangiliklar yo'q.</p>
+    {% endfor %}
+</div>
+
+<div style="text-align: center; margin-top: 50px;">
+    <hr class="rainbow-divider">
+    <p style="color: #9ca3af; font-size: 14px;">&copy; 2026 OROM Maktabi. Barcha huquqlar himoyalangan.</p>
+</div>
+
+{% endblock %}
